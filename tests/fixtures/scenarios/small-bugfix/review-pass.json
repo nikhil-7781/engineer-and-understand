@@ -1,0 +1,1 @@
+{ "verdict": "PASS", "summary": "Single guard clause in average(); matches plan; no unrelated changes.", "findings": [] }

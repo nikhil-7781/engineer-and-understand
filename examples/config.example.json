@@ -1,0 +1,5 @@
+{
+  "models": { "examiner": "haiku", "examinerEscalation": "sonnet", "scopeReviewer": "sonnet" },
+  "assessment": { "passThreshold": 85, "minDimensionScore": 3 },
+  "limits": { "maxRepairCycles": 3, "maxReworkCycles": 3, "testTimeoutSec": 600 }
+}

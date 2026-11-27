@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "engineer-and-understand",
+  "displayName": "Engineer & Understand",
+  "version": "0.1.0",
+  "description": "Minimal-change engineering workflow with an interactive Socratic understanding tutor: recon, human-approved plan, scoped implementation, independent scope review, understanding gates, bounded test repair, final verification and a manual Git handoff. Never commits or pushes.",
+  "author": {
+    "name": "Engineer & Understand contributors"
+  },
+  "homepage": "https://github.com/YOUR-GITHUB-USER/engineer-and-understand",
+  "repository": "https://github.com/YOUR-GITHUB-USER/engineer-and-understand",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "minimal-change",
+    "code-review",
+    "tutor",
+    "socratic",
+    "learning",
+    "testing",
+    "scope"
+  ],
+  "icon": "./assets/icon.png",
+  "network": {
+    "hosts": []
+  }
+}

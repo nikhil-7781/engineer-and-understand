@@ -1,0 +1,18 @@
+{
+  "requirementInterpretation": "New GET-style route /farewell returning 200 and 'Goodbye, <name>!' with default name 'world'.",
+  "currentBehavior": "/farewell falls through to 404 (src/handler.js:7).",
+  "desiredBehavior": "/farewell -> 200 'Goodbye, Ada!'; /greet and 404 unchanged.",
+  "approach": "Add farewell(name) next to greeting() in src/messages.js and a '/farewell' branch in handle() mirroring '/greet'.",
+  "files": [
+    { "path": "src/messages.js", "change": "modify", "components": ["farewell"], "reason": "Message builders live here; mirrors greeting()." },
+    { "path": "src/handler.js", "change": "modify", "components": ["handle"], "reason": "Routing is defined in handle()." }
+  ],
+  "testFiles": ["test/handler.test.js"],
+  "outOfScope": ["package.json", "routing framework changes"],
+  "preserve": ["/greet behaviour", "404 for unknown routes"],
+  "tests": ["/farewell with name", "/farewell default name"],
+  "risks": ["Branch ordering in handle()"],
+  "assumptions": ["Same query handling as /greet"],
+  "alternatives": [{ "option": "Generic route table refactor", "whyRejected": "Unrequested refactor; larger diff." }],
+  "validationCommands": ["npm test"]
+}

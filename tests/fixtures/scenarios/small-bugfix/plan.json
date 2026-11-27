@@ -1,0 +1,20 @@
+{
+  "requirementInterpretation": "Return 0 from average() when given an empty array; keep results for non-empty arrays identical.",
+  "currentBehavior": "average([]) computes 0/0 and returns NaN (src/stats.js:6).",
+  "desiredBehavior": "average([]) returns 0; average([2,4]) still returns 3.",
+  "approach": "Add an early return of 0 when xs.length === 0 inside average(); no other changes.",
+  "files": [
+    { "path": "src/stats.js", "change": "modify", "components": ["average"], "reason": "The NaN originates in average's division by xs.length." }
+  ],
+  "testFiles": ["test/stats.test.js"],
+  "outOfScope": ["src/format.js", "sum()"],
+  "preserve": ["average for non-empty arrays", "sum behaviour", "module exports"],
+  "tests": ["average([]) === 0 regression test"],
+  "risks": ["Callers that relied on NaN as a sentinel (none found)."],
+  "assumptions": ["0 is the desired neutral value (stated in the requirement)."],
+  "alternatives": [
+    { "option": "Throw a RangeError for empty input", "whyRejected": "Requirement explicitly asks for 0." },
+    { "option": "Change sum() to return null for []", "whyRejected": "Wider blast radius; sum is correct today." }
+  ],
+  "validationCommands": ["npm test"]
+}

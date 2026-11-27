@@ -1,0 +1,7 @@
+{ "grades": [
+  { "questionId": "Q1", "score": 4, "answerIds": ["$Q1"], "rationale": "Correctly traced the early return before sum and division." },
+  { "questionId": "Q2", "score": 4, "answerIds": ["$Q2"], "rationale": "Re-derived the guard and justified not changing shared sum()." },
+  { "questionId": "Q3", "score": 4, "answerIds": ["$Q3"], "rationale": "Identified 0/0 = NaN mechanism." },
+  { "questionId": "Q4", "score": 3, "answerIds": ["$Q4"], "rationale": "Good edge case; did not mention undefined but sufficient." },
+  { "questionId": "Q5", "score": 4, "answerIds": ["$Q5"], "rationale": "Named the test and why it fails on old code." }
+] }

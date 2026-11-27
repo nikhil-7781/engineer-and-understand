@@ -1,0 +1,7 @@
+{
+  "Q1": "average checks xs.length === 0 first; for [] that is true so it returns 0 immediately at line 7 without calling sum or dividing.",
+  "Q2": "I'd guard right where the division happens, since that's where NaN comes from. Changing sum would affect every other caller and sum([]) = 0 is already correct.",
+  "Q3": "Without the guard sum([]) is 0 and xs.length is 0, so it computes 0/0 which is NaN.",
+  "Q4": "If the array contains a string, reduce concatenates and the division gives NaN; the change only handles the empty array.",
+  "Q5": "The new 'average of empty list is 0' test. On the old code average([]) is NaN and assert.equal(NaN, 0) fails, so it catches the bug."
+}

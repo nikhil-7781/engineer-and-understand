@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "engineer-and-understand",
+  "owner": {
+    "name": "Engineer & Understand contributors"
+  },
+  "description": "Marketplace for the Engineer & Understand Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "engineer-and-understand",
+      "source": "./",
+      "description": "Minimal-change engineering workflow with Socratic understanding gates and a deterministic local workflow controller.",
+      "category": "development",
+      "tags": ["workflow", "learning", "code-review", "testing"]
+    }
+  ]
+}

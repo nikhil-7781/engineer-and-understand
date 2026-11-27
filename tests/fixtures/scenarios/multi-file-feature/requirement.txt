@@ -1,0 +1,1 @@
+Add a /farewell route that responds 200 with "Goodbye, <name>!" (name defaults to "world"), mirroring /greet.

@@ -1,0 +1,9 @@
+{
+  "Q1": "Detailed answer 1: handle('/farewell') takes the new branch, calls farewell(query.name ?? 'world') which builds 'Goodbye, <name>!' and returns status 200.",
+  "Q2": "Detailed answer 2: handle('/farewell') takes the new branch, calls farewell(query.name ?? 'world') which builds 'Goodbye, <name>!' and returns status 200.",
+  "Q3": "Detailed answer 3: handle('/farewell') takes the new branch, calls farewell(query.name ?? 'world') which builds 'Goodbye, <name>!' and returns status 200.",
+  "Q4": "Detailed answer 4: handle('/farewell') takes the new branch, calls farewell(query.name ?? 'world') which builds 'Goodbye, <name>!' and returns status 200.",
+  "Q5": "Detailed answer 5: handle('/farewell') takes the new branch, calls farewell(query.name ?? 'world') which builds 'Goodbye, <name>!' and returns status 200.",
+  "Q6": "Detailed answer 6: handle('/farewell') takes the new branch, calls farewell(query.name ?? 'world') which builds 'Goodbye, <name>!' and returns status 200.",
+  "Q7": "Detailed answer 7: handle('/farewell') takes the new branch, calls farewell(query.name ?? 'world') which builds 'Goodbye, <name>!' and returns status 200."
+}

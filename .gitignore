@@ -1,0 +1,6 @@
+node_modules/
+*.log
+*.tmp
+.DS_Store
+coverage/
+# dist/ is intentionally committed: Claude Code plugin installs do not run a build step.

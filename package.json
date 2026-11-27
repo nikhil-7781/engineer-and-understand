@@ -1,0 +1,27 @@
+{
+  "name": "engineer-and-understand",
+  "version": "0.1.0",
+  "description": "Claude Code plugin: minimal-change engineering workflow with an interactive Socratic understanding tutor and a deterministic local workflow controller.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=18.18"
+  },
+  "bin": {
+    "eu-controller": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node scripts/clean.mjs",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "test:only": "node scripts/run-tests.mjs",
+    "validate": "node scripts/validate-plugin.mjs",
+    "demo": "node scripts/demo.mjs",
+    "check": "npm run build && node scripts/check-dist.mjs && npm run validate && node scripts/run-tests.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.6.0"
+  }
+}

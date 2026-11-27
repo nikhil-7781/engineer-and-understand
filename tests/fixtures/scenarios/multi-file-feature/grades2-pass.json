@@ -1,0 +1,60 @@
+{
+  "grades": [
+    {
+      "questionId": "Q1",
+      "score": 4,
+      "answerIds": [
+        "$Q1"
+      ],
+      "rationale": "Covers all expected points with correct references."
+    },
+    {
+      "questionId": "Q2",
+      "score": 4,
+      "answerIds": [
+        "$Q2"
+      ],
+      "rationale": "Covers all expected points with correct references."
+    },
+    {
+      "questionId": "Q3",
+      "score": 4,
+      "answerIds": [
+        "$Q3"
+      ],
+      "rationale": "Covers all expected points with correct references."
+    },
+    {
+      "questionId": "Q4",
+      "score": 4,
+      "answerIds": [
+        "$Q4"
+      ],
+      "rationale": "Covers all expected points with correct references."
+    },
+    {
+      "questionId": "Q5",
+      "score": 4,
+      "answerIds": [
+        "$Q5"
+      ],
+      "rationale": "Covers all expected points with correct references."
+    },
+    {
+      "questionId": "Q6",
+      "score": 4,
+      "answerIds": [
+        "$Q6"
+      ],
+      "rationale": "Covers all expected points with correct references."
+    },
+    {
+      "questionId": "Q7",
+      "score": 4,
+      "answerIds": [
+        "$Q7"
+      ],
+      "rationale": "Covers all expected points with correct references."
+    }
+  ]
+}

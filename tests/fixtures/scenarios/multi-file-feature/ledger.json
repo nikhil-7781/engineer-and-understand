@@ -1,0 +1,4 @@
+[
+ { "file": "src/messages.js", "components": ["farewell"], "originalBehavior": "No farewell message builder.", "newBehavior": "farewell(name) returns the farewell text.", "reason": "Mirror greeting() in the module that owns messages.", "requirement": "/farewell responds with Goodbye, <name>!", "verification": "handler tests for /farewell" },
+ { "file": "src/handler.js", "components": ["handle"], "originalBehavior": "/farewell -> 404.", "newBehavior": "/farewell -> 200 with farewell(name ?? 'world').", "reason": "Routes are branches in handle().", "requirement": "/farewell route", "verification": "handler tests" }
+]

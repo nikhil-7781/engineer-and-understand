@@ -1,0 +1,140 @@
+{
+  "concepts": [
+    {
+      "id": "C1",
+      "title": "farewell execution flow",
+      "dimension": "execution_flow",
+      "files": [
+        "src/messages.js",
+        "src/handler.js"
+      ],
+      "critical": true
+    },
+    {
+      "id": "C2",
+      "title": "farewell design reasoning",
+      "dimension": "design_reasoning",
+      "files": [
+        "src/messages.js",
+        "src/handler.js"
+      ],
+      "critical": false
+    },
+    {
+      "id": "C3",
+      "title": "farewell integration",
+      "dimension": "integration",
+      "files": [
+        "src/messages.js",
+        "src/handler.js"
+      ],
+      "critical": false
+    },
+    {
+      "id": "C4",
+      "title": "farewell failure modes",
+      "dimension": "failure_modes",
+      "files": [
+        "src/messages.js",
+        "src/handler.js"
+      ],
+      "critical": false
+    },
+    {
+      "id": "C5",
+      "title": "farewell tests",
+      "dimension": "tests",
+      "files": [
+        "src/handler.js"
+      ],
+      "critical": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "conceptId": "C1",
+      "dimension": "execution_flow",
+      "mode": "demonstrate",
+      "type": "trace_execution",
+      "executionPath": true,
+      "prompt": "Question 1 about execution_flow of the /farewell route in src/handler.js",
+      "expectedPoints": [
+        "point a",
+        "point b"
+      ],
+      "hints": [
+        "hint 1",
+        "hint 2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "conceptId": "C2",
+      "dimension": "design_reasoning",
+      "mode": "rederive",
+      "type": "edge_case",
+      "executionPath": false,
+      "prompt": "Question 2 about design_reasoning of the /farewell route in src/handler.js",
+      "expectedPoints": [
+        "point a",
+        "point b"
+      ],
+      "hints": [
+        "hint 1",
+        "hint 2"
+      ]
+    },
+    {
+      "id": "Q3",
+      "conceptId": "C3",
+      "dimension": "integration",
+      "mode": "demonstrate",
+      "type": "edge_case",
+      "executionPath": false,
+      "prompt": "Question 3 about integration of the /farewell route in src/handler.js",
+      "expectedPoints": [
+        "point a",
+        "point b"
+      ],
+      "hints": [
+        "hint 1",
+        "hint 2"
+      ]
+    },
+    {
+      "id": "Q4",
+      "conceptId": "C4",
+      "dimension": "failure_modes",
+      "mode": "demonstrate",
+      "type": "edge_case",
+      "executionPath": false,
+      "prompt": "Question 4 about failure_modes of the /farewell route in src/handler.js",
+      "expectedPoints": [
+        "point a",
+        "point b"
+      ],
+      "hints": [
+        "hint 1",
+        "hint 2"
+      ]
+    },
+    {
+      "id": "Q5",
+      "conceptId": "C5",
+      "dimension": "tests",
+      "mode": "demonstrate",
+      "type": "edge_case",
+      "executionPath": false,
+      "prompt": "Question 5 about tests of the /farewell route in src/handler.js",
+      "expectedPoints": [
+        "point a",
+        "point b"
+      ],
+      "hints": [
+        "hint 1",
+        "hint 2"
+      ]
+    }
+  ]
+}

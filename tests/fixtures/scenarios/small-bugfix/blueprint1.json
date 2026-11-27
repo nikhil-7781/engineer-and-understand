@@ -1,0 +1,16 @@
+{
+  "concepts": [
+    { "id": "C1", "title": "average empty-input path", "dimension": "execution_flow", "files": ["src/stats.js"], "critical": true },
+    { "id": "C2", "title": "guard clause vs alternatives", "dimension": "design_reasoning", "files": ["src/stats.js"], "critical": false },
+    { "id": "C3", "title": "average relies on sum", "dimension": "integration", "files": ["src/stats.js"], "critical": false },
+    { "id": "C4", "title": "edge inputs to average", "dimension": "failure_modes", "files": ["src/stats.js"], "critical": false },
+    { "id": "C5", "title": "regression test for empty list", "dimension": "tests", "files": ["src/stats.js"], "critical": false }
+  ],
+  "questions": [
+    { "id": "Q1", "conceptId": "C1", "dimension": "execution_flow", "mode": "demonstrate", "type": "trace_execution", "executionPath": true, "prompt": "Trace average([]) through src/stats.js line by line. What is returned and where?", "expectedPoints": ["length check is true", "returns 0 before calling sum or dividing"], "hints": ["Look at the first line of average", "Is sum() ever called for []?"] },
+    { "id": "Q2", "conceptId": "C2", "dimension": "design_reasoning", "mode": "rederive", "type": "rederive_approach", "prompt": "Before looking at the fix: how would you have made average([]) return 0, and why might a guard clause be preferable to changing sum()?", "expectedPoints": ["guard at source of NaN", "sum is already correct and shared"], "hints": ["Where does the NaN actually come from?", "Who else might call sum()?"] },
+    { "id": "Q3", "conceptId": "C3", "dimension": "integration", "mode": "demonstrate", "type": "removal_impact", "prompt": "What would average([]) return if the new guard line were deleted, and why?", "expectedPoints": ["NaN", "0/0 from sum([])=0 divided by length 0"], "hints": ["What does sum([]) return?", "What is 0/0 in JavaScript?"] },
+    { "id": "Q4", "conceptId": "C4", "dimension": "failure_modes", "mode": "demonstrate", "type": "edge_case", "prompt": "Name an input that average still handles poorly after this change and what it returns.", "expectedPoints": ["non-numeric entries or undefined produce NaN/concatenation", "change only addressed empty arrays"], "hints": ["What if xs contains a string?", "Did the requirement ask about non-numbers?"] },
+    { "id": "Q5", "conceptId": "C5", "dimension": "tests", "mode": "demonstrate", "type": "test_reasoning", "prompt": "Which test proves the fix, and would it fail on the old code?", "expectedPoints": ["'average of empty list is 0'", "old code returns NaN so strict equal fails"], "hints": ["Look in test/stats.test.js", "What does assert.equal(NaN, 0) do?"] }
+  ]
+}

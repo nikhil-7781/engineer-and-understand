@@ -1,0 +1,1 @@
+{ "status": "PASSED", "summary": "Farewell tests failed once (missing comma), repaired in messages.js, full suite passes.", "classification": [{ "item": "npm test", "category": "passing", "runIds": ["$LASTRUN"], "note": "4 tests" }], "testsAdded": ["test/handler.test.js"], "limitations": [] }

@@ -1,0 +1,1 @@
+{ "verdict": "REWORK_REQUIRED", "summary": "Unrequested refactor of src/format.js.", "findings": [{ "severity": "critical", "category": "unrelated-file", "file": "src/format.js", "line": 1, "message": "format.js is out of scope and was refactored.", "action": "Revert the workflow's change to src/format.js." }] }

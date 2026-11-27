@@ -1,0 +1,1 @@
+{ "status": "PASSED", "summary": "New regression test plus existing suite pass.", "classification": [{ "item": "npm test", "category": "passing", "runIds": ["$LASTRUN"], "note": "3 tests" }], "testsAdded": ["test/stats.test.js"], "limitations": [] }
