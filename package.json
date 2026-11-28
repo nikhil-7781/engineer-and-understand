@@ -1,6 +1,6 @@
 {
   "name": "engineer-and-understand",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Claude Code plugin: minimal-change engineering workflow with an interactive Socratic understanding tutor and a deterministic local workflow controller.",
   "type": "module",
   "license": "MIT",

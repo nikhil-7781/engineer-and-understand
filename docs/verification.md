@@ -1,4 +1,4 @@
-# Verification status (v0.1.0)
+# Verification status (v0.1.1)
 
 This page separates what is verified by automated tests, what was verified in a live Claude Code session, and what has not been verified.
 

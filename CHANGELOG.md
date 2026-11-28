@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-28
+
+### Changed
+- Stopped committing `package-lock.json`. Claude Code installs lockfile dependencies at plugin install time, and this plugin needs none at runtime: TypeScript is a development dependency only.
+- Added a "What this plugin runs" section to the README covering the hooks, controller, Git usage, test execution, files written and the absence of network access.
+- README install instructions now cover installing from GitHub, updating and uninstalling.
+
 ## [0.1.0] - 2026-11-27
 
 ### Added

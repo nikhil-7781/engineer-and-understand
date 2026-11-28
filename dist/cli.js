@@ -13,7 +13,7 @@ import { dataRoot, projectIdFor, projectPaths, SessionCorruptError, LockTimeoutE
 import { readAnswers, learningContext } from './assessment/learning.js';
 import { DIMENSIONS } from './state/schema.js';
 import { readJson } from './util/fs.js';
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const BOOL_FLAGS = new Set(['json', 'stdin', 'stat', 'yes', 'all', 'project', 'write', 'force', 'help']);
 export function parseArgs(argv) {
     const a = { positional: [], flags: {}, rest: [] };

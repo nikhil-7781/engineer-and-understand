@@ -18,7 +18,7 @@ You type `/engineer <requirement>` in an existing project. The plugin then runs 
 
 The workflow is driven by Claude Code's native skills, subagents and hooks. A small local **workflow controller** (Node.js, zero runtime dependencies) owns state, gates and evidence, so the process does not depend on the model remembering where it is.
 
-**Status: v0.1.0 (early release).** 50 automated tests pass on macOS, and the plugin was checked in a live Claude Code session from requirement through plan approval, implementation, scope review and into the first assessment. The later stages are covered by automated tests only, and Linux and Windows have not yet been tested. See [docs/verification.md](docs/verification.md). Issues and feedback are welcome.
+**Status: v0.1.1 (early release).** 50 automated tests pass on macOS, and the plugin was checked in a live Claude Code session from requirement through plan approval, implementation, scope review and into the first assessment. The later stages are covered by automated tests only, and Linux and Windows have not yet been tested. See [docs/verification.md](docs/verification.md). Issues and feedback are welcome.
 
 ---
 
@@ -33,6 +33,7 @@ The workflow is driven by Claude Code's native skills, subagents and hooks. A sm
 - [What is enforced and how](#what-is-enforced-and-how)
 - [Configuration](#configuration)
 - [Models and usage limits](#models-and-usage-limits)
+- [What this plugin runs](#what-this-plugin-runs)
 - [Privacy](#privacy)
 - [Development](#development)
 - [Documentation](#documentation)
@@ -236,6 +237,17 @@ Each role has a default tier in its agent definition:
 Override per role in the config. The orchestrator then passes the alias as the Agent tool's `model` parameter.
 
 The workflow **consumes your Claude Code usage allowance**, and a full run invokes several subagents. If you hit a plan limit or a model-access error, the workflow pauses with its state saved, and `/engineer resume` continues later. Details: [docs/models-and-usage.md](docs/models-and-usage.md).
+
+## What this plugin runs
+
+Everything the plugin executes, reads or writes, so you can audit it:
+
+- **Hooks.** On five Claude Code events (`PreToolUse` and `PostToolUse` for Edit/Write/MultiEdit/NotebookEdit/Bash, plus `UserPromptSubmit`, `Stop` and `SessionStart`), Claude Code runs `node ${CLAUDE_PLUGIN_ROOT}/dist/hooks/entry.js <event>`. When no workflow is active in the current repository, each hook exits immediately without doing anything.
+- **Controller.** `dist/cli.js` is compiled from the readable TypeScript in `src/` and has no runtime dependencies. The skill and agents call it through the Bash tool. The skill's `allowed-tools` pre-approves only Bash calls to this controller (`node "${CLAUDE_PLUGIN_ROOT}/dist/cli.js" ...`), plus Read, Grep and Glob. It does not change any of your Claude Code permission settings.
+- **Git.** The controller runs read-only Git commands (`rev-parse`, `symbolic-ref`, `status`, `diff`, `hash-object`, `ls-tree`) in your repository. It never commits, pushes, stages, resets, stashes or checks out.
+- **Your test commands.** These run only when the workflow calls `test run -- <command>`, in your repository root, with a timeout. The commands come from your project, for example `npm test`.
+- **Files written.** Workflow state, snapshots of your uncommitted files, test logs, assessment answers and learning records go to `~/.engineer-and-understand/` (or `$EU_HOME`). Code edits go only to files in a plan you approved.
+- **Network.** None. The plugin makes no network requests, downloads nothing and installs no packages.
 
 ## Privacy
 

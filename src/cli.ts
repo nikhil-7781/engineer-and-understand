@@ -40,7 +40,7 @@ import { readAnswers, learningContext } from './assessment/learning.js';
 import { DIMENSIONS, type Plan } from './state/schema.js';
 import { readJson } from './util/fs.js';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 interface Args {
   positional: string[];

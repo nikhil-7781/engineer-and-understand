@@ -3,7 +3,7 @@
 - [ ] `git status` is clean on the release branch.
 - [ ] Bump the version in `package.json` **and** `.claude-plugin/plugin.json`. The manifest test enforces that they match.
 - [ ] Move *Unreleased* entries in `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD`.
-- [ ] `npm ci && npm run check`. This builds, checks that `dist/` is up to date, validates, and runs all tests.
+- [ ] `npm install && npm run check`. This builds, checks that `dist/` is up to date, validates, and runs all tests.
 - [ ] `claude plugin validate .` reports **Validation passed**.
 - [ ] Smoke-test in a scratch repository with `claude --plugin-dir .`:
   - [ ] `/engineer <small requirement>` reaches plan approval.

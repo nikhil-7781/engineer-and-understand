@@ -1,4 +1,7 @@
 node_modules/
+# Not committed: Claude Code installs lockfile dependencies at plugin install time,
+# and this plugin has no runtime dependencies (dev tooling only).
+package-lock.json
 *.log
 *.tmp
 .DS_Store
