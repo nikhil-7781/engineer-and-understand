@@ -18,12 +18,15 @@ You type `/engineer <requirement>` in an existing project. The plugin then runs 
 
 The workflow is driven by Claude Code's native skills, subagents and hooks. A small local **workflow controller** (Node.js, zero runtime dependencies) owns state, gates and evidence, so the process does not depend on the model remembering where it is.
 
+**Status: v0.1.0 (early release).** 50 automated tests pass on macOS, and the plugin was checked in a live Claude Code session from requirement through plan approval, implementation, scope review and into the first assessment. The later stages are covered by automated tests only, and Linux and Windows have not yet been tested. See [docs/verification.md](docs/verification.md). Issues and feedback are welcome.
+
 ---
 
 ## Contents
 
 - [Requirements](#requirements)
 - [Install](#install)
+- [Update and uninstall](#update-and-uninstall)
 - [Usage](#usage)
 - [What happens at each stage](#what-happens-at-each-stage)
 - [The understanding assessment](#the-understanding-assessment)
@@ -40,43 +43,59 @@ The workflow is driven by Claude Code's native skills, subagents and hooks. A sm
 | Requirement | Version |
 |---|---|
 | Claude Code | v2.1.x with plugin support. Developed and validated against **2.1.332**; hooks use the exec form (`command` + `args`). |
-| Node.js | **≥ 18.18** on `PATH`. Claude Code installs already include a compatible Node in most setups. |
-| Git | Any recent version on `PATH`. The project must be a Git repository. |
-| OS | macOS, Linux, Windows. On Windows, Git for Windows is recommended so the Bash tool and heredocs work. |
+| Node.js | **≥ 18.18**, available as `node` on the `PATH` Claude Code sees. Install it separately if `node --version` fails; the native Claude Code installer does not provide it. |
+| Git | Any recent version on `PATH`. The project you use it in must be a Git repository. |
+| OS | macOS (tested). Linux and Windows are supported by design but not yet tested. On Windows, install Git for Windows so the Bash tool and heredocs work. |
 
 No API keys, servers or external services are needed. The plugin uses your existing, authenticated Claude Code installation.
 
 ## Install
 
-### Option A: try it locally without installing
+### From GitHub (recommended)
+
+In your terminal:
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USER/engineer-and-understand.git
-cd your-project
-claude --plugin-dir /path/to/engineer-and-understand
-```
-
-### Option B: install from a local marketplace
-
-```bash
-claude plugin marketplace add /path/to/engineer-and-understand
+claude plugin marketplace add nikhil-7781/engineer-and-understand
 claude plugin install engineer-and-understand@engineer-and-understand
 ```
 
-You can do the same inside Claude Code with `/plugin marketplace add /path/to/engineer-and-understand`, then `/plugin install engineer-and-understand@engineer-and-understand`.
+Or inside a Claude Code session (Claude Code v2.1.275 or later):
 
-### Option C: install from GitHub, once published
-
-```bash
-claude plugin marketplace add YOUR-GITHUB-USER/engineer-and-understand
-claude plugin install engineer-and-understand@engineer-and-understand
+```text
+/plugin install engineer-and-understand --marketplace nikhil-7781/engineer-and-understand
 ```
 
-The compiled controller (`dist/`) is committed, so no build step runs at install time. Run `/plugin` to confirm the plugin is enabled, then check your environment:
+Restart Claude Code, or start a new session, then check that it loaded: in any Git repository, run `/engineer status`. It should reply *"No Engineer & Understand workflow in this repository."* `/plugin` also lists the plugin as enabled.
+
+The compiled controller (`dist/`) is committed, so nothing is built or downloaded at install time.
+
+### Try it without installing
+
+Clone it and load it for a single session:
 
 ```bash
-node /path/to/engineer-and-understand/dist/cli.js doctor
+git clone https://github.com/nikhil-7781/engineer-and-understand.git ~/engineer-and-understand
+cd /path/to/your-project
+claude --plugin-dir ~/engineer-and-understand
 ```
+
+### Check your environment
+
+If something doesn't work, run the controller's self-check inside your project. `claude plugin list` shows where the plugin is installed; with `--plugin-dir`, use the clone path.
+
+```bash
+node <plugin-path>/dist/cli.js doctor
+```
+
+## Update and uninstall
+
+```bash
+claude plugin update engineer-and-understand@engineer-and-understand     # get the latest released version
+claude plugin uninstall engineer-and-understand@engineer-and-understand
+```
+
+Uninstalling does **not** delete your local workflow and learning data. Remove it first with `node <plugin-path>/dist/cli.js data purge --yes --all`, or delete `~/.engineer-and-understand/` afterwards.
 
 ## Usage
 
@@ -105,6 +124,8 @@ Plugin skills are namespaced. The full form always works. The short form works w
 When a plan is waiting for approval, a plain `approve` (or `lgtm`) typed as the whole message also counts.
 
 ### Example session
+
+An abridged illustration; real output includes the full plan and more detail.
 
 ```text
 > /engineer average([]) returns NaN; it should return 0 for an empty list
@@ -218,11 +239,12 @@ The workflow **consumes your Claude Code usage allowance**, and a full run invok
 
 ## Privacy
 
-All workflow state and learning records stay **on your machine**, under `~/.engineer-and-understand/` (or `$EU_HOME`). They never go into your repository or the plugin package. The plugin sends nothing to any analytics or storage service. Your answers are stored locally to support learning across sessions; set `assessment.storeResponses: false` to keep them out of the long-term learning store. To delete everything: `node <plugin>/dist/cli.js data purge --yes --all`. See [docs/privacy.md](docs/privacy.md).
+All workflow state and learning records stay **on your machine**, under `~/.engineer-and-understand/` (or `$EU_HOME`). They never go into your repository or the plugin package. The plugin sends nothing to any analytics or storage service. Your answers are stored locally to support learning across sessions; set `assessment.storeResponses: false` to keep them out of the long-term learning store. To delete everything: `node <plugin-path>/dist/cli.js data purge --yes --all`. See [docs/privacy.md](docs/privacy.md).
 
 ## Development
 
 ```bash
+git clone https://github.com/nikhil-7781/engineer-and-understand.git && cd engineer-and-understand
 npm install          # dev dependencies only: typescript, @types/node
 npm run build        # compile src/ -> dist/ (dist is committed for installation)
 npm test             # build + unit and integration tests (node:test)

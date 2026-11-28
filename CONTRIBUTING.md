@@ -5,7 +5,7 @@ Thanks for helping improve Engineer & Understand. This project follows its own p
 ## Setup
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USER/engineer-and-understand.git
+git clone https://github.com/nikhil-7781/engineer-and-understand.git
 cd engineer-and-understand
 npm install
 npm test
